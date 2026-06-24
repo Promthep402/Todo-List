@@ -19,6 +19,9 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
+// Initialize database
+initializeDatabase();
+
 // Routes
 app.use('/api', todoRoutes);
 
@@ -34,17 +37,8 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
 });
 
 // Start server
-const startServer = async () => {
-  try {
-    await initializeDatabase();
-    app.listen(PORT, () => {
-      console.log(`✓ Server is running on http://localhost:${PORT}`);
-      console.log(`✓ CORS enabled for: ${CORS_ORIGIN}`);
-    });
-  } catch (error) {
-    console.error('Failed to start server:', error);
-    process.exit(1);
-  }
-};
+app.listen(PORT, () => {
+  console.log(`✓ Server is running on http://localhost:${PORT}`);
+  console.log(`✓ CORS enabled for: ${CORS_ORIGIN}`);
+});
 
-startServer();

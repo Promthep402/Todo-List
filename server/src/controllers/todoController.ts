@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { TodoModel } from '../models/Todo.js';
 
 export class TodoController {
-  static async create(req: Request, res: Response) {
+  static create(req: Request, res: Response) {
     try {
       const { title, description } = req.body;
 
@@ -11,7 +11,7 @@ export class TodoController {
         return;
       }
 
-      const todo = await TodoModel.create(title, description);
+      const todo = TodoModel.create(title, description);
       res.status(201).json(todo);
     } catch (error) {
       console.error('Error creating todo:', error);
@@ -19,9 +19,9 @@ export class TodoController {
     }
   }
 
-  static async getAll(req: Request, res: Response) {
+  static getAll(req: Request, res: Response) {
     try {
-      const todos = await TodoModel.getAll();
+      const todos = TodoModel.getAll();
       res.status(200).json(todos);
     } catch (error) {
       console.error('Error fetching todos:', error);
@@ -29,10 +29,10 @@ export class TodoController {
     }
   }
 
-  static async getById(req: Request, res: Response) {
+  static getById(req: Request, res: Response) {
     try {
       const { id } = req.params;
-      const todo = await TodoModel.getById(id);
+      const todo = TodoModel.getById(id);
 
       if (!todo) {
         res.status(404).json({ error: 'Todo not found' });
@@ -46,18 +46,18 @@ export class TodoController {
     }
   }
 
-  static async update(req: Request, res: Response) {
+  static update(req: Request, res: Response) {
     try {
       const { id } = req.params;
       const { title, description, completed } = req.body;
 
-      const existing = await TodoModel.getById(id);
+      const existing = TodoModel.getById(id);
       if (!existing) {
         res.status(404).json({ error: 'Todo not found' });
         return;
       }
 
-      const updated = await TodoModel.update(id, title, description, completed);
+      const updated = TodoModel.update(id, title, description, completed);
       res.status(200).json(updated);
     } catch (error) {
       console.error('Error updating todo:', error);
@@ -65,18 +65,18 @@ export class TodoController {
     }
   }
 
-  static async updateStatus(req: Request, res: Response) {
+  static updateStatus(req: Request, res: Response) {
     try {
       const { id } = req.params;
       const { completed } = req.body;
 
-      const existing = await TodoModel.getById(id);
+      const existing = TodoModel.getById(id);
       if (!existing) {
         res.status(404).json({ error: 'Todo not found' });
         return;
       }
 
-      const updated = await TodoModel.updateStatus(id, completed);
+      const updated = TodoModel.updateStatus(id, completed);
       res.status(200).json(updated);
     } catch (error) {
       console.error('Error updating todo status:', error);
@@ -84,17 +84,17 @@ export class TodoController {
     }
   }
 
-  static async delete(req: Request, res: Response) {
+  static delete(req: Request, res: Response) {
     try {
       const { id } = req.params;
 
-      const existing = await TodoModel.getById(id);
+      const existing = TodoModel.getById(id);
       if (!existing) {
         res.status(404).json({ error: 'Todo not found' });
         return;
       }
 
-      await TodoModel.delete(id);
+      TodoModel.delete(id);
       res.status(200).json({ message: 'Todo deleted successfully', id });
     } catch (error) {
       console.error('Error deleting todo:', error);
